@@ -13,16 +13,16 @@ export type Member = {
 };
 
 export const team: Member[] = [
-  { name: "Asaju Kolawole", role: "CEO", image: "/team/kola-asaju.png" },
-  { name: "Asaju Funke", role: "BOT MEMBER", image: "/team/asaju-funke.png" },
-  { name: "Abdulkadir Muhammad Bala", role: "BOT MEMBER", image: "/team/mohammed.png" },
-  { name: "AMB Maryam Hassan", role: "BOT MEMBER", image: "/team/maryam-hassan.png" },
-  { name: "Bayo Ibitogbe", role: "DIRECTOR, FINANCE & ADMINISTRATION", image: "/team/bayo-ibitogbe.png" },
-  { name: "John Meme", role: "SENIOR MANAGER, MONITORING & EVALUATION", image: "/team/john-meme.png" },
-  { name: "Segun Jolupinyan", role: "ACCOUNT MANAGER", image: "/team/segun.png" },
-  { name: "Olubukola Enitan Guyit", role: "PROGRAM OFFICER", image: "/team/olubukola-enitan-guyit.png" },
-  { name: "Asaju Bethel", role: "YOUTH DEVELOPMENT MANAGER", image: "/team/asaju-bethel.png" },
-  { name: "Olufunke Omojeje", role: "SENIOR MANAGER, WOMEN DEVELOPMENT", image: "/team/olufunke-omojeje.png" },
-  { name: "Ibrahim, Bala Kosawa", role: "MANAGER, CASE MANAGEMENT", image: "/team/ibrahim-bala.png" },
+  { name: "Asaju Kolawole", role: "CEO", image: "/team/kola-asaju.jpg" },
+  { name: "Asaju Funke", role: "BOT MEMBER", image: "/team/asaju-funke.jpg" },
+  { name: "Abdulkadir Muhammad Bala", role: "BOT MEMBER", image: "/team/mohammed.jpg" },
+  { name: "AMB Maryam Hassan", role: "BOT MEMBER", image: "/team/maryam-hassan.jpg" },
+  { name: "Bayo Ibitogbe", role: "DIRECTOR, FINANCE & ADMINISTRATION", image: "/team/bayo-ibitogbe.jpg" },
+  { name: "John Meme", role: "SENIOR MANAGER, MONITORING & EVALUATION", image: "/team/john-meme.jpg" },
+  { name: "Segun Jolupinyan", role: "ACCOUNT MANAGER", image: "/team/segun.jpg" },
+  { name: "Olubukola Enitan Guyit", role: "PROGRAM OFFICER", image: "/team/olubukola-enitan-guyit.jpg" },
+  { name: "Asaju Bethel", role: "YOUTH DEVELOPMENT MANAGER", image: "/team/asaju-bethel.jpg" },
+  { name: "Olufunke Omojeje", role: "SENIOR MANAGER, WOMEN DEVELOPMENT", image: "/team/olufunke-omojeje.jpg" },
+  { name: "Ibrahim, Bala Kosawa", role: "MANAGER, CASE MANAGEMENT", image: "/team/ibrahim-bala.jpg" },
     { name: "Frank Chisom Emmanuel", role: "COMMUNICATION & SOCIAL MEDIA MANAGER", image: "/team/frank.jpeg" },
 ];
