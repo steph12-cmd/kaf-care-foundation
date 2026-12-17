@@ -8,6 +8,7 @@ import ProgramCard from "@/components/ProgramCard";
 import ProjectCard from "@/components/ProjectCard";
 import NewsCard from "@/components/NewsCard";
 import HeroCarousel from "@/components/HeroCarousel";
+import CountUp from "@/components/CountUp";
 
 // The home page. It is just a list of sections, from top to bottom.
 export default function HomePage() {
@@ -24,7 +25,9 @@ export default function HomePage() {
         <div className="container-page grid grid-cols-2 gap-8 text-center md:grid-cols-4">
           {stats.map((s) => (
             <div key={s.label}>
-              <p className="text-5xl font-bold text-brand-500">{s.value}</p>
+              <p className="text-5xl font-bold text-brand-500">
+                <CountUp value={s.value} suffix={s.suffix} />
+              </p>
               <p className="mt-2 text-sm text-brand-100">{s.label}</p>
             </div>
           ))}

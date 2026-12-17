@@ -56,11 +56,13 @@ export const site = {
 
 // Big numbers shown on the home page.
 // Please confirm these with the client before launch.
+// "value" must be a number, because the numbers count up on the home page.
+// "suffix" is optional text shown after the number, like "+".
 export const stats = [
-  { value: "3", label: "States reached: Kano, Kwara and Yobe" },
-  { value: "23", label: "Staff members (15 full-time, 8 part-time)" },
-  { value: "29", label: "Community volunteers" },
-  { value: "20+", label: "Years of community work" },
+  { value: 3, suffix: "", label: "States reached: Kano, Kwara and Yobe" },
+  { value: 23, suffix: "", label: "Staff members (15 full-time, 8 part-time)" },
+  { value: 29, suffix: "", label: "Community volunteers" },
+  { value: 20, suffix: "+", label: "Years of community work" },
 ];
 
 // What KAF does to reach its goals.

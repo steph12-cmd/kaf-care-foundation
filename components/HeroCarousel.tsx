@@ -83,21 +83,7 @@ export default function HeroCarousel() {
         );
       })}
 
-      {/* Previous and next arrows */}
-      <button
-        onClick={prev}
-        aria-label="Previous slide"
-        className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/20 p-2 hover:bg-white/40"
-      >
-        <ChevronLeft size={28} />
-      </button>
-      <button
-        onClick={next}
-        aria-label="Next slide"
-        className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/20 p-2 hover:bg-white/40"
-      >
-        <ChevronRight size={28} />
-      </button>
+     
 
       {/* Dots at the bottom */}
       <div className="absolute bottom-5 left-1/2 flex -translate-x-1/2 gap-2">
