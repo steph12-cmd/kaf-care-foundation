@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import nodemailer from "nodemailer";
+import { sendMail } from "@/lib/mail";
 
 // This runs on the server (never in the visitor's browser), so the email password stays secret.
 // The Contact form and Volunteer form both send their details here.
@@ -32,15 +32,12 @@ export async function POST(request: Request) {
   }
 
   // Which form is this?
-  const form = body.type === "contact" || body.type === "volunteer" ? forms[body.type as "contact" | "volunteer"] : null;
+  const form =
+    body.type === "contact" || body.type === "volunteer"
+      ? forms[body.type as "contact" | "volunteer"]
+      : null;
   if (!form) {
     return NextResponse.json({ ok: false, error: "Unknown form" }, { status: 400 });
-  }
-
-  // The email settings come from the .env.local file (see .env.example)
-  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, EMAIL_TO } = process.env;
-  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS || !EMAIL_TO) {
-    return NextResponse.json({ ok: false, error: "Email is not set up yet" }, { status: 500 });
   }
 
   // Build the email text, one line per field
@@ -50,25 +47,14 @@ export async function POST(request: Request) {
   });
 
   try {
-    // Connects to your email provider's outgoing mail server (SMTP)
-    const port = Number(SMTP_PORT) || 465;
-    const transporter = nodemailer.createTransport({
-      host: SMTP_HOST,
-      port,
-      secure: port === 465, // port 465 uses a secure connection, port 587 does not
-      auth: { user: SMTP_USER, pass: SMTP_PASS },
-    });
-
-    await transporter.sendMail({
-      from: `KAF Website <${SMTP_USER}>`,
-      to: EMAIL_TO,
-      replyTo: String(body.email ?? ""), // pressing Reply answers the visitor
+    await sendMail({
       subject: `${form.subject}: ${String(body.name ?? "").slice(0, 100)}`,
       text: lines.join("\n\n"),
+      replyTo: String(body.email ?? ""), // pressing Reply answers the visitor
     });
-
     return NextResponse.json({ ok: true });
   } catch {
+    // Most likely the email settings are missing or wrong
     return NextResponse.json({ ok: false, error: "Could not send email" }, { status: 500 });
   }
 }
