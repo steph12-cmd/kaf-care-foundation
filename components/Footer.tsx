@@ -39,6 +39,10 @@ export default function Footer() {
             <li className="flex gap-2">
               <Mail size={16} className="mt-0.5 shrink-0" /> {site.emails[1]}
             </li>
+
+            <li className="flex gap-2">
+              <Mail size={16} className="mt-0.5 shrink-0" /> {site.emails[2]}
+            </li>
             <li className="flex gap-2">
               <MapPin size={16} className="mt-0.5 shrink-0" /> {site.offices[0].address}
             </li>

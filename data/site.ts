@@ -29,7 +29,7 @@ export const site = {
     "KAF Care Foundation has a Board of Trustees of nine (9) members, with a chairman and a secretary. The board is the highest decision-making authority of the organization and formulates its policies.",
 
   // Contact details
-  emails: ["Kafcarenig50@yahoo.com", "kafcarenig@gmail.com"],
+  emails: ["Kafcarenig50@yahoo.com", "kafcarenig@gmail.com", "info@kafcarefoundation.org"],
   phone: "08074050091",
   contactPerson: "Kolawole Asaju",
 
