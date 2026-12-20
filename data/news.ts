@@ -56,6 +56,6 @@ export const posts: Post[] = [
       "We recognise that border management is not only a security responsibility. It needs a coordinated, humane and rights-based approach that promotes safety, dignity and national development. KAF Care Foundation remains committed to taking part in stakeholder engagements, policy discussions and joint initiatives that strengthen border governance and promote safe, orderly and regular migration in Nigeria. Safer borders, protected people, stronger institutions: a better Nigeria.",
     ],
       image: "/news/border-1.jpeg",
-      images: ["/news/border-2.jpeg", "/news/border-3.jpeg", "/news/border-4.jpeg", "/news/border-5.jpeg", "/news/border-6.jpeg", "/news/border-7.jpeg", "/news/border-9.jpeg", "/news/border-10.jpeg", "/news/border-11.jpeg", "/news/border-12.jpeg", "/news/border-13.jpeg", ],
+      images: ["/news/border-2.jpeg", "/news/border-3.jpeg", "/news/border-4.jpeg", "/news/border-5.jpeg", "/news/border-6.jpeg", "/news/border-7.jpeg", "/news/border-9.jpeg", "/news/border-10.jpeg", "/news/border-11.jpeg", "/news/border-12.jpeg", "/news/border-13.jpeg", "/news/border-15.jpeg" ],
   },
 ];
