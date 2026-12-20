@@ -47,6 +47,10 @@ export default function Header() {
             <p className="text-[10px] font-semibold tracking-wider text-brand-900">
               CARE FOUNDATION
             </p>
+
+            <p className="text-[10px] font-light tracking-wider text-brand-700">
+              CAC/IT/NO 19999
+            </p>
           </div>
         </Link>
 

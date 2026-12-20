@@ -38,7 +38,7 @@ export const site = {
       state: "Kano",
       label: "Head Office",
       address:
-        "No 210 Lawan Danbazau Street, Behind Kano International Trade Fair Complex, Gandu Albasa, Kano State",
+        "No 210 New Layout, Gandu Albasa, Kano, Kano State.",
     },
     {
       state: "Kwara",
