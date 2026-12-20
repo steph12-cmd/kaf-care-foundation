@@ -17,8 +17,13 @@ export default function NewsCard({ post }: { post: Post }) {
       href={`/news/${post.slug}`}
       className="block overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition hover:shadow-md"
     >
-      {/* Green block where a photo can go later */}
-      <div className="h-36 bg-gradient-to-br from-brand-500 to-brand-900" />
+      {/* The post's main photo, or a green block if it has no photo yet */}
+      {post.image ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={post.image} alt={post.title} className="h-44 w-full object-cover" />
+      ) : (
+        <div className="h-44 bg-gradient-to-br from-brand-500 to-brand-900" />
+      )}
       <div className="p-6">
         <p className="text-xs text-gray-500">{formatDate(post.date)}</p>
         <h3 className="mt-2 font-semibold text-brand-900">{post.title}</h3>

@@ -93,3 +93,21 @@ export const snop = {
   accountName: "KAF Care Foundation/SNOP",
   accountNumber: "4011053968",
 };
+
+// Social media links shown in the footer.
+// Paste each full web address between the quotes. Leave it empty ("") to hide that icon.
+// Examples:
+//   Facebook:  "https://www.facebook.com/yourpagename"
+//   Instagram: "https://www.instagram.com/yourhandle"
+//   X:         "https://x.com/yourhandle"
+//   YouTube:   "https://www.youtube.com/@yourchannel"
+//   LinkedIn:  "https://www.linkedin.com/company/yourpage"
+//   WhatsApp:  "https://wa.me/234XXXXXXXXXX"  (phone number with 234, no + and no first 0)
+export const socials = [
+  { name: "Facebook", url:  "https://web.facebook.com/people/Kaf-Ngo/61590616533914/"  },
+  { name: "Instagram", url: "https://www.instagram.com/kafcare26/" },
+  { name: "X", url: "https://x.com/KafCare" },
+  { name: "YouTube", url: "" },
+  { name: "LinkedIn", url: "https://ng.linkedin.com/in/kafcare-foundation-8124528a" },
+  { name: "WhatsApp", url: "" },
+];

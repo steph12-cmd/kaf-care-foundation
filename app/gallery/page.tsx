@@ -1,31 +1,56 @@
-import { gallery } from "@/data/gallery";
+import fs from "node:fs";
+import path from "node:path";
+import { posts } from "@/data/news";
 import PageBanner from "@/components/PageBanner";
 
 export const metadata = { title: "Gallery | KAF Care Foundation" };
 
+// Finds every photo in the /public/gallery folder.
+// To add a photo to the gallery, just put it in that folder. No other step.
+function getGalleryPhotos(): string[] {
+  const folder = path.join(process.cwd(), "public", "gallery");
+  if (!fs.existsSync(folder)) return [];
+
+  return fs
+    .readdirSync(folder)
+    .filter((name) => /\.(jpe?g|png|webp)$/i.test(name)) // only picture files
+    .sort() // in file name order, so name them 01, 02, 03... to control the order
+    .map((name) => `/gallery/${name}`);
+}
+
 export default function GalleryPage() {
+  // 1. Photos dropped into the gallery folder
+  const folderPhotos = getGalleryPhotos();
+
+  // 2. Photos from the news posts (main photo and extra photos)
+  const newsPhotos = posts.flatMap((post) =>
+    [post.image, ...(post.images ?? [])].filter((src): src is string => Boolean(src))
+  );
+
+  // 3. Put them together and remove repeats
+  const photos = Array.from(new Set([...folderPhotos, ...newsPhotos]));
+
   return (
     <>
       <PageBanner title="Gallery" subtitle="Moments from our work in the communities." />
 
-      <section className="container-page grid gap-6 py-16 sm:grid-cols-2 lg:grid-cols-3">
-        {gallery.map((item) => (
-          <figure key={item.title} className="overflow-hidden rounded-2xl shadow-sm">
-            {item.image ? (
+      <section className="container-page py-16">
+        {photos.length === 0 ? (
+          <p className="text-center text-gray-500">Photos are coming soon.</p>
+        ) : (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {photos.map((src) => (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={item.image} alt={item.title} className="h-64 w-full object-cover" />
-            ) : (
-              // No photo yet: show a green placeholder
-              <div className="flex h-64 items-center justify-center bg-gradient-to-br from-brand-500 to-brand-900">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/kaf-emblem-white.svg" alt="" className="h-24 w-24 opacity-60" />
-              </div>
-            )}
-            <figcaption className="bg-white p-4 text-sm font-medium text-brand-900">
-              {item.title}
-            </figcaption>
-          </figure>
-        ))}
+              <img
+                key={src}
+                src={src}
+                alt="KAF Care Foundation at work"
+                loading="lazy"
+                className="aspect-[4/3] w-full rounded-2xl object-cover shadow-sm"
+              />
+            ))}
+          </div>
+        )}
       </section>
     </>
   );

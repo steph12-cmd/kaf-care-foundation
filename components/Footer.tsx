@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { site } from "@/data/site";
+import SocialLinks from "@/components/SocialLinks";
 
 export default function Footer() {
   return (
@@ -12,6 +13,7 @@ export default function Footer() {
           <img src="/kaf-emblem-white.svg" alt="" className="mb-4 h-16 w-16" />
           <p className="text-lg font-bold">{site.name}</p>
           <p className="mt-1 text-brand-100">{site.tagline}</p>
+          <SocialLinks />
         </div>
 
         {/* Quick links */}
@@ -41,11 +43,11 @@ export default function Footer() {
               <MapPin size={16} className="mt-0.5 shrink-0" /> {site.offices[0].address}
             </li>
 
-             <li className="flex gap-2">
+            <li className="flex gap-2">
               <MapPin size={16} className="mt-0.5 shrink-0" /> {site.offices[1].address}
             </li>
 
-             <li className="flex gap-2">
+            <li className="flex gap-2">
               <MapPin size={16} className="mt-0.5 shrink-0" /> {site.offices[2].address}
             </li>
           </ul>

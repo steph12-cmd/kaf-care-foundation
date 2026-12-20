@@ -20,6 +20,7 @@ const folders = {
   "public/hero": 1600,
   "public/team": 800,
   "public/gallery": 1200,
+  "public/news": 1200,
 };
 
 const BACKUP_FOLDER = "image-backups";
