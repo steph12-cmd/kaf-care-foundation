@@ -20,7 +20,7 @@ export const team: Member[] = [
   { name: "Bayo Ibitogbe", role: "DIRECTOR, FINANCE & ADMINISTRATION", image: "/team/bayo-ibitogbe.jpg" },
   { name: "John Meme", role: "SENIOR MANAGER, MONITORING & EVALUATION", image: "/team/john-meme.jpg" },
   { name: "Segun Jolupinyan", role: "ACCOUNT MANAGER", image: "/team/segun.jpg" },
-  { name: "Olubukola Enitan Guyit", role: "PROGRAM OFFICER", image: "/team/olubukola-enitan-guyit.jpg" },
+  { name: "Olubukola Enitan Guyit", role: "PROGRAM MANAGER", image: "/team/olubukola-enitan-guyit.jpg" },
   { name: "Asaju Bethel", role: "YOUTH DEVELOPMENT MANAGER", image: "/team/asaju-bethel.jpg" },
   { name: "Olufunke Omojeje", role: "SENIOR MANAGER, WOMEN DEVELOPMENT", image: "/team/olufunke-omojeje.jpg" },
   { name: "Ibrahim, Bala Kosawa", role: "MANAGER, CASE MANAGEMENT", image: "/team/ibrahim-bala.jpg" },
