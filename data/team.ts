@@ -24,5 +24,6 @@ export const team: Member[] = [
   { name: "Asaju Bethel", role: "YOUTH DEVELOPMENT MANAGER", image: "/team/asaju-bethel.jpg" },
   { name: "Olufunke Omojeje", role: "SENIOR MANAGER, WOMEN DEVELOPMENT", image: "/team/olufunke-omojeje.jpg" },
   { name: "Ibrahim, Bala Kosawa", role: "MANAGER, CASE MANAGEMENT", image: "/team/ibrahim-bala.jpg" },
-    { name: "Frank Chisom Emmanuel", role: "COMMUNICATION & SOCIAL MEDIA MANAGER", image: "/team/frank.jpeg" },
+  { name: "Frank Chisom Emmanuel", role: "COMMUNICATION & SOCIAL MEDIA MANAGER", image: "/team/frank.jpeg" },
+  { name: "Ene Lesley Alexander", role: "HES MANAGER", image: "/team/ene.jpeg" },
 ];

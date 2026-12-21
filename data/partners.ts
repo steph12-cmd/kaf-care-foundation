@@ -33,6 +33,10 @@ export const collaborators = [
   "CDFON",
   "Child Right Brigade International (CRI)",
   "West African Network for the Protection of Children (WAN)",
+  "CSONetMADE",
+  "AONN",
+  "Cihans",
+  "SAFFIN"
 ];
 
 export const memberships = [
