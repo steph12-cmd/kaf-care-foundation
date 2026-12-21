@@ -1,16 +1,22 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { posts } from "@/data/news";
+import { getAllPosts } from "@/lib/posts";
 import { formatDate } from "@/components/NewsCard";
 
-// Tell Next.js which posts exist, so it builds a page for each one.
+// Build a page for each post in data/news.ts. Posts added from /admin are built the first time someone opens them.
+export const revalidate = 60;
 export function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }));
 }
 
-export default function PostPage({ params }: { params: { slug: string } }) {
-  // Find the post that matches the web address
-  const post = posts.find((p) => p.slug === params.slug);
+export default async function PostPage({ params }: { params: { slug: string } }) {
+  // Find the post that matches the web address.
+  // decodeURIComponent turns "Border%20Management" back into "Border Management",
+  // so even slugs with spaces or symbols are found.
+  const slug = decodeURIComponent(params.slug);
+  const allPosts = await getAllPosts();
+  const post = allPosts.find((p) => p.slug === slug);
   if (!post) notFound();
 
   return (

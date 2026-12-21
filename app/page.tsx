@@ -2,7 +2,7 @@ import Link from "next/link";
 import { site, stats } from "@/data/site";
 import { programs } from "@/data/programs";
 import { projects } from "@/data/projects";
-import { posts } from "@/data/news";
+import { getAllPosts } from "@/lib/posts";
 import SectionTitle from "@/components/SectionTitle";
 import ProgramCard from "@/components/ProgramCard";
 import ProjectCard from "@/components/ProjectCard";
@@ -10,10 +10,13 @@ import NewsCard from "@/components/NewsCard";
 import HeroCarousel from "@/components/HeroCarousel";
 import StatsCounter from "@/components/StatsCounter";
 
+// Check for new posts at most once a minute.
+export const revalidate = 60;
+
 // The home page. It is just a list of sections, from top to bottom.
-export default function HomePage() {
+export default async function HomePage() {
   const ongoing = projects.filter((p) => p.status === "Ongoing");
-  const latestPosts = posts.slice(0, 3);
+  const latestPosts = (await getAllPosts()).slice(0, 3);
 
   return (
     <>

@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { posts } from "@/data/news";
+import { getAllPosts, getOnlineGallery } from "@/lib/posts";
 import PageBanner from "@/components/PageBanner";
 
 export const metadata = { title: "Gallery | KAF Care Foundation" };
@@ -18,17 +18,24 @@ function getGalleryPhotos(): string[] {
     .map((name) => `/gallery/${name}`);
 }
 
-export default function GalleryPage() {
+// Check for new photos at most once a minute.
+export const revalidate = 60;
+
+export default async function GalleryPage() {
   // 1. Photos dropped into the gallery folder
   const folderPhotos = getGalleryPhotos();
 
-  // 2. Photos from the news posts (main photo and extra photos)
+  // 2. Photos uploaded from the /admin gallery page
+  const adminPhotos = await getOnlineGallery();
+
+  // 3. Photos from the news posts (main photo and extra photos)
+  const posts = await getAllPosts();
   const newsPhotos = posts.flatMap((post) =>
     [post.image, ...(post.images ?? [])].filter((src): src is string => Boolean(src))
   );
 
-  // 3. Put them together and remove repeats
-  const photos = Array.from(new Set([...folderPhotos, ...newsPhotos]));
+  // 4. Put them together and remove repeats
+  const photos = Array.from(new Set([...adminPhotos, ...folderPhotos, ...newsPhotos]));
 
   return (
     <>

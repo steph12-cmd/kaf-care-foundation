@@ -1,10 +1,14 @@
-import { posts } from "@/data/news";
+import { getAllPosts } from "@/lib/posts";
 import PageBanner from "@/components/PageBanner";
 import NewsCard from "@/components/NewsCard";
 
 export const metadata = { title: "News | KAF Care Foundation" };
 
-export default function NewsPage() {
+// Check for new posts at most once a minute.
+export const revalidate = 60;
+
+export default async function NewsPage() {
+  const posts = await getAllPosts();
   return (
     <>
       <PageBanner title="News" subtitle="Stories and updates from KAF Care Foundation." />

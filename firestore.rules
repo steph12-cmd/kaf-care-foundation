@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // The "posts" (news) and "gallery" collections:
+    // anyone can READ them (that is how the public site shows them),
+    // but only the emails listed below can add, change or delete.
+    match /{collection}/{doc} {
+      allow read: if collection in ['posts', 'gallery'];
+
+      allow write: if collection in ['posts', 'gallery']
+                   && request.auth != null
+                   && request.auth.token.email in [
+                        'info@yourdomain.com',
+                        'second.person@example.com'
+                      ];
+    }
+  }
+}
