@@ -11,6 +11,18 @@ export const funders = [
   "Institute of Human Virology Nigeria (IHVN)",
   "Child Protection Network, Nigeria",
   "Contributors to the Save Nigeria Orphans Project",
+  "Save the Children International ",
+  "Arish Aid",
+  "Netherlands Ambassy",
+  "Vitamins Angel",
+  "USAID- USA Ambassador Grant",
+  "AFRH",
+  "UNDP",
+  "AONN / Global fund",
+  "Cihans/ Global fund",
+  "NIXUS Fund USA",
+  "SACA Kano State",
+  "Ministry of Women Affairs and Social Development. Yobe State"
 ];
 
 export const collaborators = [
@@ -30,4 +42,5 @@ export const memberships = [
   "CSONetMADE (Civil Society Organization Network for Migration and Development)",
   "NACCRAN (National Council of Child Rights Advocates of Nigeria)",
   "WAN (West African Network for Child Protection)",
+  "National Collation of Civil Society to End Child Marriage in Nigeria",
 ];

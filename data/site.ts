@@ -36,18 +36,18 @@ export const site = {
   offices: [
     {
       state: "Kano",
-      label: "Head Office",
+      label: "KANO STATE OFFICE",
       address:
         "No 210 New Layout, Gandu Albasa, Kano, Kano State.",
     },
     {
       state: "Kwara",
-      label: "Kwara Office",
+      label: "KWARA STATE OFFICE",
       address: "1 Asa Road, GRA, Kwara State",
     },
     {
       state: "Yobe",
-      label: "Yobe Office",
+      label: "YOBE STATE OFFICE",
       address:
         "Behind A.A Baffa Store, Along Maiduguri Road, Damaturu, Yobe State",
     },
@@ -59,7 +59,7 @@ export const site = {
 // "value" must be a number, because the numbers count up on the home page.
 // "suffix" is optional text shown after the number, like "+".
 export const stats = [
-  { value: 3, suffix: "", label: "States reached: Kano, Kwara and Yobe" },
+  { value: 10, suffix: "", label: "States reached: Kano, Kwara, Yobe, Kaduna, Jigawa, Sokoto, Katsina, Kebbi, Zamfara, Borno" },
   { value: 23, suffix: "", label: "Staff members (15 full-time, 8 part-time)" },
   { value: 29, suffix: "", label: "Community volunteers" },
   { value: 20, suffix: "+", label: "Years of community work" },
