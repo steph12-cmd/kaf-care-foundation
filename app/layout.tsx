@@ -20,6 +20,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
+        {/* Tells Google the site's name, so search results show it instead of the domain */}
+<script
+  type="application/ld+json"
+  dangerouslySetInnerHTML={{
+    __html: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "KAF Care Foundation",
+      alternateName: ["KAF", "KAF Care"],
+      url: "https://kafcarefoundation.org",
+    }),
+  }}
+/>
       </head>
       <body className="font-sans text-gray-800 antialiased">
         <Header />

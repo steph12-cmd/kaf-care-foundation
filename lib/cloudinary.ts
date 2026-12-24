@@ -19,6 +19,12 @@ async function shrink(file: File): Promise<Blob> {
   );
 }
 
+// Makes a name nobody has used before, like "kaf/1735050000000-x7k2m9".
+// Without this, every photo could get the same name and Cloudinary would return the first photo again.
+function uniqueName() {
+  return `kaf/${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
 // Uploads one photo. Returns the photo's web address.
 export async function uploadPhoto(file: File): Promise<string> {
   if (!cloudinaryReady) throw new Error("Photo upload is not set up yet.");
@@ -26,6 +32,7 @@ export async function uploadPhoto(file: File): Promise<string> {
   const form = new FormData();
   form.append("file", small);
   form.append("upload_preset", PRESET as string);
+  form.append("public_id", uniqueName());
   const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`, {
     method: "POST",
     body: form,
